@@ -50,3 +50,15 @@ Authorization: Bearer <token>
 - `/public/index.php` — panel con todas las reservas
 - `/public/disponibilidad.php` — buscar habitaciones libres por fechas
 - `/public/reservar.php` — formulario para hacer una reserva
+
+## Demo publicada (Docker)
+
+El repositorio incluye un `Dockerfile` que levanta la misma aplicación con PHP 8.3, Apache y SQLite, con los datos de ejemplo de `db/hotel.sqlite.sql`. Si existe la variable de entorno `DB_SQLITE`, la aplicación usa ese archivo SQLite en lugar de MariaDB.
+
+```bash
+docker build -t hotel-api .
+docker run -p 8080:10000 hotel-api
+# http://localhost:8080
+```
+
+`render.yaml` permite publicarlo en Render (plan gratuito). La base de datos de la demo vuelve a su estado inicial cada vez que el servicio se reinicia.

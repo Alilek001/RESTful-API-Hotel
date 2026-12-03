@@ -1,0 +1,7 @@
+# Despliegue en Render (plan gratuito) a partir del Dockerfile.
+services:
+  - type: web
+    name: hotel-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/reservas.php

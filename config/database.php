@@ -1,13 +1,20 @@
 <?php
-// Conexión a la base de datos con PDO
+// Conexión a la base de datos con PDO.
+// En local (XAMPP) usa MariaDB. En la demo publicada (Docker / Render) se define
+// la variable de entorno DB_SQLITE con la ruta de un archivo SQLite.
 function conectar() {
-    $host = 'localhost';
-    $db   = 'hotel_api';
-    $user = 'root';
-    $pass = '';
+    $sqlite = getenv('DB_SQLITE');
 
     try {
-        $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8mb4", $user, $pass);
+        if ($sqlite) {
+            $pdo = new PDO("sqlite:$sqlite");
+        } else {
+            $host = 'localhost';
+            $db   = 'hotel_api';
+            $user = 'root';
+            $pass = '';
+            $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8mb4", $user, $pass);
+        }
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         return $pdo;
     } catch (PDOException $e) {
